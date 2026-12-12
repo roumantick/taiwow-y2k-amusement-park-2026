@@ -1,0 +1,3174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAIWOW?! 台灣小吃 × Y2K 未來遊樂園 | FUTURE TASTES TAIWAN!</title>
+  <meta name="description" content="TAIWOW?! 台灣小吃 × Y2K 未來遊樂園 — 未來，就嚐台灣味！Taste Taiwan, Play the Future." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23130F21'/%3E%3Cpath d='M32 6L37 27L58 32L37 37L32 58L27 37L6 32L27 27Z' fill='%23E506FF'/%3E%3Cpath d='M32 14L35 29L50 32L35 35L32 50L29 35L14 32L29 29Z' fill='%23C7E6FF'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-deep: #130F21;
+      --bg-mid: #1B1530;
+      --bg-end: #252336;
+      --neon-pink: #E506FF;
+      --neon-pink-soft: rgba(229, 6, 255, 0.35);
+      --ice-blue: #C7E6FF;
+      --ice-blue-soft: rgba(199, 230, 255, 0.25);
+      --chrome-grad: linear-gradient(135deg, #FFFFFF 0%, #D9E6F2 22%, #6D768A 46%, #FFFFFF 54%, #C7E6FF 76%, #454D61 100%);
+      --chrome-text: linear-gradient(180deg, #FFFFFF 0%, #E7F3FF 36%, #7F8BA3 52%, #FFFFFF 70%, #C7E6FF 100%);
+      --titlebar-grad: linear-gradient(90deg, #E506FF 0%, #9E1BFF 48%, #4F32B8 100%);
+      --panel-bg: rgba(19, 15, 33, 0.84);
+      --panel-bg-solid: #171229;
+      --text-main: #F4F7FF;
+      --text-muted: #A9B7D6;
+      --font-sans: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+      --font-display: 'Arial Black', 'Impact', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 52%, var(--bg-end) 100%);
+      position: relative;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0F0B1B;
+      border-left: 1px solid rgba(229, 6, 255, 0.25);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--neon-pink), #7928CA, var(--ice-blue));
+      border: 2px solid #0F0B1B;
+    }
+
+    /* ==================== AMBIENT Y2K BACKGROUND ==================== */
+    .cyber-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .cyber-grid-floor {
+      position: absolute;
+      left: -25%;
+      right: -25%;
+      bottom: -8%;
+      height: 55vh;
+      background-image:
+        linear-gradient(to right, rgba(229, 6, 255, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(229, 6, 255, 0.22) 1px, transparent 1px);
+      background-size: 56px 40px;
+      transform: perspective(520px) rotateX(68deg);
+      transform-origin: bottom center;
+      mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+      animation: gridScroll 14s linear infinite;
+    }
+
+    @keyframes gridScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 80px; }
+    }
+
+    .cyber-horizon-glow {
+      position: absolute;
+      left: 50%;
+      top: 18%;
+      width: 82vw;
+      height: 82vw;
+      max-width: 960px;
+      max-height: 960px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(229, 6, 255, 0.14) 0%, rgba(199, 230, 255, 0.05) 38%, transparent 70%);
+      filter: blur(28px);
+    }
+
+    .contour-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.24;
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 2px,
+        rgba(199, 230, 255, 0.022) 3px,
+        rgba(0, 0, 0, 0.06) 4px
+      );
+    }
+
+    .star-field {
+      position: absolute;
+      inset: 0;
+    }
+
+    .silver-star {
+      position: absolute;
+      color: var(--ice-blue);
+      filter: drop-shadow(0 0 8px rgba(199, 230, 255, 0.85)) drop-shadow(0 0 14px rgba(229, 6, 255, 0.45));
+      animation: starTwinkle var(--dur, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { transform: scale(0.75) rotate(0deg); opacity: 0.35; }
+      50% { transform: scale(1.18) rotate(22deg); opacity: 1; }
+    }
+
+    /* ==================== SHARED CHROME & Y2K UI PRIMITIVES ==================== */
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 22px;
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      padding: 84px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .chrome-text {
+      background: var(--chrome-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(199, 230, 255, 0.22));
+    }
+
+    /* 45-degree Chamfered Liquid Chrome Capsule Heading */
+    .section-heading-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 44px;
+      position: relative;
+    }
+
+    .chrome-capsule {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 3px;
+      background: var(--chrome-grad);
+      clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
+      box-shadow: 0 0 28px rgba(229, 6, 255, 0.28);
+      filter: drop-shadow(0 0 16px rgba(199, 230, 255, 0.24));
+    }
+
+    .chrome-capsule-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 38px;
+      background: linear-gradient(180deg, #1E1736 0%, #120E20 100%);
+      clip-path: polygon(17px 0%, calc(100% - 17px) 0%, 100% 50%, calc(100% - 17px) 100%, 17px 100%, 0% 50%);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: clamp(1rem, 2.2vw, 1.32rem);
+      text-transform: uppercase;
+      color: var(--ice-blue);
+    }
+
+    .chrome-capsule-inner .slash {
+      color: var(--neon-pink);
+      font-family: var(--font-mono);
+    }
+
+    .chrome-capsule-inner .en-sub {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      color: #FFFFFF;
+      letter-spacing: 0.14em;
+    }
+
+    /* Y2K OS Window Component */
+    .os-window {
+      position: relative;
+      background: var(--panel-bg);
+      border: 1.5px solid rgba(199, 230, 255, 0.65);
+      box-shadow:
+        0 0 0 1px rgba(229, 6, 255, 0.38),
+        0 18px 46px rgba(5, 2, 15, 0.72),
+        inset 0 0 24px rgba(199, 230, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+
+    .os-window:hover {
+      box-shadow:
+        0 0 0 1px rgba(229, 6, 255, 0.7),
+        0 22px 54px rgba(229, 6, 255, 0.18),
+        inset 0 0 28px rgba(199, 230, 255, 0.08);
+    }
+
+    .os-window.is-maximized {
+      border-color: var(--neon-pink);
+      box-shadow:
+        0 0 0 2px var(--neon-pink),
+        0 0 42px rgba(229, 6, 255, 0.4),
+        inset 0 0 32px rgba(199, 230, 255, 0.12);
+      transform: translateY(-4px) scale(1.015);
+      z-index: 15;
+    }
+
+    .os-window.is-minimized .os-body {
+      display: none;
+    }
+
+    .os-window.is-closed {
+      display: none;
+    }
+
+    .os-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      background: var(--titlebar-grad);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.45);
+      user-select: none;
+    }
+
+    .os-titlebar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .os-title-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--ice-blue);
+      box-shadow: 0 0 8px #FFFFFF;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .os-title-text {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .os-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .os-btn {
+      width: 22px;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #F5FAFF 0%, #B3C3D9 52%, #7D8DA6 100%);
+      border: 1px solid #FFFFFF;
+      border-right-color: #2B2444;
+      border-bottom-color: #2B2444;
+      color: #130F21;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .os-btn:hover {
+      filter: brightness(1.15);
+      box-shadow: 0 0 8px rgba(199, 230, 255, 0.8);
+    }
+
+    .os-btn:active {
+      transform: translateY(1px);
+    }
+
+    .os-btn[data-action="close"]:hover {
+      background: linear-gradient(180deg, #FF70FF 0%, #E506FF 100%);
+      color: #FFFFFF;
+    }
+
+    .os-body {
+      padding: 22px;
+      position: relative;
+    }
+
+    /* Closed Window Recovery Pill (Easter Egg) */
+    .window-restore-chip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(25, 19, 44, 0.9);
+      border: 1px dashed var(--neon-pink);
+      color: var(--ice-blue);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .window-restore-chip.is-visible {
+      display: flex;
+    }
+
+    .window-restore-chip:hover {
+      background: rgba(229, 6, 255, 0.16);
+      box-shadow: 0 0 18px rgba(229, 6, 255, 0.35);
+    }
+
+    /* Cyber Chamfered Buttons */
+    .cyber-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      clip-path: polygon(12px 0%, 100% 0%, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0% 100%, 0% 12px);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .cyber-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.12);
+    }
+
+    .cyber-btn:active {
+      transform: translateY(0);
+    }
+
+    .cyber-btn-pink {
+      background: linear-gradient(135deg, #FF44FF 0%, #E506FF 55%, #9B00D6 100%);
+      color: #FFFFFF;
+      box-shadow: 0 0 24px rgba(229, 6, 255, 0.55);
+    }
+
+    .cyber-btn-dark {
+      background: linear-gradient(135deg, #272142 0%, #17122B 100%);
+      color: var(--ice-blue);
+      box-shadow: inset 0 0 0 1.5px var(--ice-blue);
+    }
+
+    .cyber-btn-chrome {
+      background: var(--chrome-grad);
+      color: #130F21;
+      font-weight: 900;
+    }
+
+    /* Equalizer Audio Bars */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+    }
+
+    .eq-bars span {
+      display: block;
+      width: 3px;
+      background: linear-gradient(180deg, var(--ice-blue) 0%, var(--neon-pink) 100%);
+      border-radius: 1px;
+      animation: eqPulse var(--t, 0.8s) ease-in-out infinite alternate;
+    }
+
+    @keyframes eqPulse {
+      0% { height: 4px; opacity: 0.6; }
+      100% { height: 18px; opacity: 1; }
+    }
+
+    /* ==================== 1. OPENING DUAL-LAYER SYSTEM BOOT MODAL ==================== */
+    .boot-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: radial-gradient(circle at center, rgba(37, 25, 66, 0.92) 0%, rgba(12, 9, 22, 0.96) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .boot-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .boot-stack {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      min-height: 495px;
+      margin: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .boot-back-window {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: min(90%, 580px);
+      opacity: 0.94;
+      z-index: 1;
+      border-color: rgba(229, 6, 255, 0.75);
+      transform: translate(-6px, 0);
+    }
+
+    .boot-progress-wrap {
+      margin: 12px 0 14px;
+      background: #0D0A18;
+      border: 1px solid rgba(199, 230, 255, 0.45);
+      padding: 4px;
+    }
+
+    .boot-progress-bar {
+      height: 16px;
+      width: 0%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--neon-pink) 0px,
+        var(--neon-pink) 10px,
+        var(--ice-blue) 10px,
+        var(--ice-blue) 14px
+      );
+      box-shadow: 0 0 14px rgba(229, 6, 255, 0.7);
+      transition: width 0.12s linear;
+    }
+
+    .boot-log {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ice-blue);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+
+    .boot-log-item {
+      opacity: 0.4;
+      transition: opacity 0.25s ease, color 0.25s ease;
+    }
+
+    .boot-log-item.is-ok {
+      opacity: 1;
+      color: #8EFFC1;
+    }
+
+    .boot-front-window {
+      position: relative;
+      z-index: 2;
+      width: min(94%, 580px);
+      margin-top: 168px;
+      margin-left: auto;
+      border: 2px solid var(--ice-blue);
+      box-shadow:
+        0 0 0 2px var(--neon-pink),
+        0 28px 70px rgba(0, 0, 0, 0.85),
+        0 0 42px rgba(229, 6, 255, 0.38);
+      animation: modalPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalPop {
+      0% { transform: scale(0.92) translateY(18px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .boot-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      background: rgba(229, 6, 255, 0.16);
+      border: 1px solid var(--neon-pink);
+      color: var(--ice-blue);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+    }
+
+    .boot-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4CFF9E;
+      box-shadow: 0 0 10px #4CFF9E;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .boot-question {
+      font-size: clamp(1.22rem, 2.8vw, 1.56rem);
+      font-weight: 900;
+      line-height: 1.4;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .boot-question-en {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ice-blue);
+      letter-spacing: 0.06em;
+      margin-bottom: 22px;
+      opacity: 0.9;
+    }
+
+    .boot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ==================== 2. STICKY CYBER NAVBAR ==================== */
+    .cyber-nav {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(16, 12, 29, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid rgba(229, 6, 255, 0.45);
+      box-shadow: 0 6px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .cyber-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      height: 68px;
+    }
+
+    .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-word {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      color: var(--ice-blue);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: #FFFFFF;
+      background: rgba(229, 6, 255, 0.16);
+      border-color: rgba(229, 6, 255, 0.65);
+      box-shadow: 0 0 14px rgba(229, 6, 255, 0.28);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-cta {
+      padding: 8px 16px;
+      font-size: 0.82rem;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: rgba(199, 230, 255, 0.1);
+      border: 1px solid var(--ice-blue);
+      color: var(--ice-blue);
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* ==================== 3. HERO & BRAND SLOGAN.EXE ==================== */
+    .hero-section {
+      padding: 58px 0 68px;
+      overflow: hidden;
+    }
+
+    .hero-hud-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 16px;
+      margin-bottom: 34px;
+      border: 1px solid rgba(199, 230, 255, 0.3);
+      background: rgba(19, 15, 33, 0.6);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ice-blue);
+    }
+
+    .hero-stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 28px;
+      text-align: center;
+    }
+
+    .hero-decor-left,
+    .hero-decor-right {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .hero-decor-left {
+      left: -10px;
+      width: 210px;
+    }
+
+    .hero-decor-right {
+      right: -10px;
+      width: 220px;
+    }
+
+    .spin-slow {
+      animation: spinSlow 26s linear infinite;
+      transform-origin: center;
+    }
+
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .hero-emblem-wrap {
+      position: relative;
+      max-width: 780px;
+      width: 100%;
+      padding: 12px 0;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 16px;
+      border: 1px solid rgba(229, 6, 255, 0.65);
+      background: rgba(229, 6, 255, 0.12);
+      color: var(--ice-blue);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      margin-bottom: 14px;
+    }
+
+    .hero-logo-svg {
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 0 24px rgba(229, 6, 255, 0.42)) drop-shadow(0 6px 18px rgba(0, 0, 0, 0.65));
+    }
+
+    .slogan-window {
+      width: 100%;
+      max-width: 660px;
+      text-align: left;
+    }
+
+    .slogan-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .slogan-zh {
+      font-size: clamp(1.65rem, 4vw, 2.5rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .slogan-en-main {
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 2.3vw, 1.42rem);
+      letter-spacing: 0.08em;
+      color: var(--neon-pink);
+      text-shadow: 0 0 14px rgba(229, 6, 255, 0.6);
+      margin-bottom: 6px;
+    }
+
+    .slogan-en-sub {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--ice-blue);
+      letter-spacing: 0.06em;
+    }
+
+    .slogan-radar {
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+    }
+
+    /* Marquee Strip */
+    .cyber-marquee {
+      margin-top: 42px;
+      border-top: 1.5px solid var(--neon-pink);
+      border-bottom: 1.5px solid var(--ice-blue);
+      background: linear-gradient(90deg, rgba(229, 6, 255, 0.14), rgba(19, 15, 33, 0.9), rgba(199, 230, 255, 0.12));
+      overflow: hidden;
+      padding: 13px 0;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeRun 24s linear infinite;
+    }
+
+    .cyber-marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-right: 28px;
+      white-space: nowrap;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+    }
+
+    .marquee-tag {
+      color: var(--ice-blue);
+      text-shadow: 0 0 10px rgba(199, 230, 255, 0.5);
+    }
+
+    .marquee-sep {
+      color: var(--neon-pink);
+      font-family: var(--font-mono);
+    }
+
+    @keyframes marqueeRun {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==================== 4. BRAND INTRO & HIGHLIGHTS ==================== */
+    .manifesto-window {
+      max-width: 920px;
+      margin: 0 auto 62px;
+    }
+
+    .manifesto-content {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .manifesto-quote {
+      font-size: clamp(1.22rem, 2.7vw, 1.72rem);
+      font-weight: 900;
+      line-height: 1.55;
+      color: #FFFFFF;
+    }
+
+    .manifesto-quote span {
+      color: var(--neon-pink);
+      text-shadow: 0 0 14px rgba(229, 6, 255, 0.55);
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .highlight-card-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .highlight-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .highlight-card .os-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .highlight-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed rgba(199, 230, 255, 0.28);
+    }
+
+    .highlight-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--neon-pink);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .highlight-title {
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-top: 2px;
+    }
+
+    .highlight-icon {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+    }
+
+    .highlight-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .highlight-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      background: rgba(199, 230, 255, 0.05);
+      border-left: 3px solid var(--neon-pink);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .highlight-list li:hover {
+      transform: translateX(4px);
+      background: rgba(229, 6, 255, 0.14);
+    }
+
+    .highlight-list li::before {
+      content: '✦';
+      color: var(--ice-blue);
+      font-size: 0.85rem;
+    }
+
+    /* ==================== 5. INTERACTIVE FUTURE PARK MAP ==================== */
+    .park-map-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr 370px;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .ride-list-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ride-nav-item {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: rgba(19, 15, 33, 0.78);
+      border: 1px solid rgba(199, 230, 255, 0.3);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+    }
+
+    .ride-nav-item:hover {
+      border-color: var(--ice-blue);
+      background: rgba(199, 230, 255, 0.1);
+      transform: translateX(3px);
+    }
+
+    .ride-nav-item.is-active {
+      background: linear-gradient(90deg, rgba(229, 6, 255, 0.32) 0%, rgba(36, 23, 66, 0.92) 100%);
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 20px rgba(229, 6, 255, 0.32);
+    }
+
+    .ride-nav-code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: var(--neon-pink);
+      margin-right: 6px;
+    }
+
+    .ride-nav-item.is-active .ride-nav-code {
+      color: var(--ice-blue);
+    }
+
+    .ride-nav-zh {
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: block;
+    }
+
+    .ride-nav-en {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      display: block;
+    }
+
+    .ride-nav-arrow {
+      font-family: var(--font-mono);
+      color: var(--ice-blue);
+      opacity: 0.5;
+    }
+
+    .ride-nav-item.is-active .ride-nav-arrow {
+      opacity: 1;
+      color: #FFFFFF;
+    }
+
+    /* Interactive Cyber Map Canvas */
+    .park-canvas-window {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .park-canvas-window .os-body {
+      flex: 1;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at center, rgba(46, 27, 82, 0.55) 0%, rgba(14, 10, 26, 0.95) 100%);
+    }
+
+    .park-svg-map {
+      width: 100%;
+      height: auto;
+      min-height: 360px;
+      display: block;
+    }
+
+    .map-node {
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .map-node-ring {
+      fill: rgba(19, 15, 33, 0.9);
+      stroke: var(--ice-blue);
+      stroke-width: 2;
+      transition: all 0.25s ease;
+    }
+
+    .map-node-core {
+      fill: var(--neon-pink);
+      transition: all 0.25s ease;
+    }
+
+    .map-node-pulse {
+      fill: none;
+      stroke: var(--neon-pink);
+      stroke-width: 1.5;
+      opacity: 0;
+    }
+
+    .map-node:hover .map-node-ring,
+    .map-node.is-active .map-node-ring {
+      stroke: #FFFFFF;
+      fill: var(--neon-pink);
+      filter: drop-shadow(0 0 10px var(--neon-pink));
+    }
+
+    .map-node.is-active .map-node-core {
+      fill: #FFFFFF;
+    }
+
+    .map-node.is-active .map-node-pulse {
+      opacity: 1;
+      animation: nodePing 1.8s ease-out infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+
+    @keyframes nodePing {
+      0% { transform: scale(1); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .map-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(199, 230, 255, 0.2);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ice-blue);
+    }
+
+    /* Right Inspector Window */
+    .ride-inspector-window {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ride-inspector-window .os-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .inspector-wireframe-box {
+      position: relative;
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(rgba(229, 6, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(229, 6, 255, 0.08) 1px, transparent 1px),
+        #0E0A1B;
+      background-size: 20px 20px;
+      border: 1px solid rgba(199, 230, 255, 0.45);
+      overflow: hidden;
+    }
+
+    .inspector-wireframe-box svg {
+      width: 145px;
+      height: 145px;
+      filter: drop-shadow(0 0 12px rgba(229, 6, 255, 0.45));
+      animation: floatIcon 3.4s ease-in-out infinite;
+    }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .inspector-badge-top {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ice-blue);
+      background: rgba(19, 15, 33, 0.85);
+      padding: 2px 7px;
+      border: 1px solid rgba(199, 230, 255, 0.35);
+    }
+
+    .inspector-title-zh {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .inspector-title-en {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--neon-pink);
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .inspector-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .thrill-meter-box {
+      padding: 12px;
+      background: rgba(199, 230, 255, 0.06);
+      border: 1px solid rgba(199, 230, 255, 0.28);
+    }
+
+    .thrill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      margin-bottom: 8px;
+    }
+
+    .thrill-segments {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+    }
+
+    .thrill-seg {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(199, 230, 255, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .thrill-seg.is-lit {
+      background: linear-gradient(180deg, #FFFFFF, var(--neon-pink));
+      border-color: var(--ice-blue);
+      box-shadow: 0 0 8px rgba(229, 6, 255, 0.65);
+    }
+
+    .inspector-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .meta-tag {
+      padding: 4px 9px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: rgba(229, 6, 255, 0.14);
+      border: 1px solid rgba(229, 6, 255, 0.45);
+      color: var(--ice-blue);
+    }
+
+    /* ==================== 6. TARGET AUDIENCE TABS ==================== */
+    .audience-window {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .audience-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .audience-tab-btn {
+      padding: 13px 14px;
+      background: rgba(19, 15, 33, 0.75);
+      border: 1.5px solid rgba(199, 230, 255, 0.3);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px);
+    }
+
+    .audience-tab-btn span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--neon-pink);
+      margin-bottom: 3px;
+    }
+
+    .audience-tab-btn:hover {
+      border-color: var(--ice-blue);
+      color: #FFFFFF;
+    }
+
+    .audience-tab-btn.is-active {
+      background: linear-gradient(135deg, rgba(229, 6, 255, 0.28) 0%, rgba(199, 230, 255, 0.14) 100%);
+      border-color: var(--ice-blue);
+      color: #FFFFFF;
+      box-shadow: 0 0 20px rgba(229, 6, 255, 0.26);
+    }
+
+    .audience-panel {
+      display: none;
+      animation: fadeSlide 0.32s ease;
+    }
+
+    .audience-panel.is-active {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .audience-tier {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--chrome-grad);
+      color: #130F21;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .audience-title {
+      font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    .audience-desc {
+      color: var(--ice-blue);
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    .audience-traits {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .audience-traits li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    .audience-traits li::before {
+      content: '▸';
+      color: var(--neon-pink);
+      font-weight: 900;
+    }
+
+    .audience-route-box {
+      padding: 18px;
+      background: rgba(13, 10, 24, 0.85);
+      border: 1px solid rgba(229, 6, 255, 0.45);
+    }
+
+    .audience-route-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--neon-pink);
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .route-pill-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: rgba(199, 230, 255, 0.07);
+      border: 1px solid rgba(199, 230, 255, 0.25);
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .route-pill-btn:hover {
+      background: rgba(229, 6, 255, 0.22);
+      border-color: var(--neon-pink);
+    }
+
+    /* ==================== 7. INTERACTIVE VIP PASS GENERATOR ==================== */
+    .vip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ice-blue);
+      margin-bottom: 7px;
+      font-weight: 700;
+    }
+
+    .cyber-input,
+    .cyber-select {
+      width: 100%;
+      padding: 12px 14px;
+      background: #0D0919;
+      border: 1.5px solid rgba(199, 230, 255, 0.45);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cyber-input:focus,
+    .cyber-select:focus {
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 16px rgba(229, 6, 255, 0.38);
+    }
+
+    .quick-ride-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 9px;
+    }
+
+    .quick-chip {
+      padding: 5px 10px;
+      background: rgba(229, 6, 255, 0.12);
+      border: 1px solid rgba(229, 6, 255, 0.45);
+      color: var(--ice-blue);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .quick-chip:hover,
+    .quick-chip.is-active {
+      background: var(--neon-pink);
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+
+    .pass-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* 3D Holographic VIP Card */
+    .vip-stage {
+      perspective: 1100px;
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
+    }
+
+    .vip-card-3d {
+      position: relative;
+      width: 100%;
+      max-width: 490px;
+      padding: 3px;
+      background: var(--chrome-grad);
+      border-radius: 16px;
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.72),
+        0 0 36px rgba(229, 6, 255, 0.34);
+      cursor: grab;
+    }
+
+    .vip-card-inner {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 18%, rgba(229, 6, 255, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 14% 88%, rgba(199, 230, 255, 0.24) 0%, transparent 46%),
+        linear-gradient(145deg, #1A1230 0%, #100B1E 55%, #23183E 100%);
+      padding: 22px;
+    }
+
+    .vip-holo-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.32) 0%,
+        rgba(199, 230, 255, 0.16) 24%,
+        rgba(229, 6, 255, 0.12) 48%,
+        transparent 72%
+      );
+      mix-blend-mode: screen;
+      transition: opacity 0.2s ease;
+    }
+
+    .vip-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(199, 230, 255, 0.3);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .vip-brand {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-style: italic;
+      font-weight: 900;
+    }
+
+    .vip-tier-badge {
+      padding: 4px 10px;
+      background: linear-gradient(90deg, var(--neon-pink), #8B1FFF);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    }
+
+    .vip-mid-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .vip-label-mini {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ice-blue);
+      opacity: 0.85;
+      letter-spacing: 0.1em;
+    }
+
+    .vip-player-name {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 14px rgba(199, 230, 255, 0.5);
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .vip-fav-ride {
+      display: inline-block;
+      padding: 5px 11px;
+      background: rgba(199, 230, 255, 0.1);
+      border: 1px solid var(--neon-pink);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .vip-emblem-box {
+      width: 78px;
+      height: 78px;
+      border: 1px solid rgba(199, 230, 255, 0.4);
+      background: rgba(13, 10, 24, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .vip-barcode-box {
+      background: rgba(255, 255, 255, 0.94);
+      padding: 8px 12px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .vip-barcode-svg {
+      flex: 1;
+      height: 36px;
+      display: block;
+    }
+
+    .vip-serial {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #130F21;
+      writing-mode: horizontal-tb;
+      white-space: nowrap;
+    }
+
+    .vip-rules {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      border-top: 1px dashed rgba(199, 230, 255, 0.25);
+      padding-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* ==================== 8. EXHIBITION FOOTER ==================== */
+    .cyber-footer {
+      position: relative;
+      z-index: 2;
+      margin-top: 40px;
+      border-top: 2px solid var(--neon-pink);
+      background: linear-gradient(180deg, rgba(19, 15, 33, 0.92) 0%, #0B0815 100%);
+      padding: 46px 0 34px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 30px;
+    }
+
+    .footer-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--neon-pink);
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    .footer-val {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      border-top: 1px solid rgba(199, 230, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* System Toast for Easter Eggs */
+    .sys-toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 950;
+      max-width: 340px;
+      background: #171229;
+      border: 1.5px solid var(--neon-pink);
+      box-shadow: 0 0 24px rgba(229, 6, 255, 0.45);
+      padding: 12px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ice-blue);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sys-toast.is-shown {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1080px) {
+      .park-map-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .ride-list-panel {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      }
+      .highlights-grid {
+        grid-template-columns: 1fr;
+      }
+      .vip-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-decor-left,
+      .hero-decor-right {
+        display: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: rgba(16, 12, 29, 0.97);
+        border-bottom: 1.5px solid var(--neon-pink);
+        padding: 14px 20px;
+      }
+      .nav-links.is-open {
+        display: flex;
+      }
+      .nav-links a {
+        width: 100%;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .park-map-grid {
+        grid-template-columns: 1fr;
+      }
+      .audience-tabs {
+        grid-template-columns: 1fr;
+      }
+      .audience-panel.is-active {
+        grid-template-columns: 1fr;
+      }
+      .manifesto-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .slogan-grid {
+        grid-template-columns: 1fr;
+      }
+      .slogan-radar {
+        margin: 0 auto;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .boot-back-window {
+        width: 98%;
+        transform: translate(0, 0);
+      }
+      .boot-front-window {
+        width: 100%;
+        margin-top: 170px;
+      }
+    }
+  </style>
+</head>
+<body class="modal-open">
+
+  <!-- ==================== AMBIENT Y2K BACKGROUND ==================== -->
+  <div class="cyber-backdrop" aria-hidden="true">
+    <div class="cyber-horizon-glow"></div>
+    <!-- Topographic Contour Waveforms -->
+    <svg class="contour-overlay" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="contourGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E506FF" stop-opacity="0.7" />
+          <stop offset="50%" stop-color="#C7E6FF" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#E506FF" stop-opacity="0.2" />
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#contourGrad)" stroke-width="1">
+        <path d="M-80,180 C220,90 420,280 740,190 C1050,100 1240,250 1520,160" />
+        <path d="M-80,230 C240,140 440,320 760,235 C1060,150 1260,295 1520,210" />
+        <path d="M-80,285 C260,195 460,365 780,285 C1070,205 1280,340 1520,260" />
+        <path d="M-80,620 C210,540 500,720 820,610 C1120,510 1300,680 1520,590" />
+        <path d="M-80,680 C230,600 520,775 840,670 C1140,570 1310,735 1520,650" />
+        <ellipse cx="1180" cy="240" rx="220" ry="110" />
+        <ellipse cx="1180" cy="240" rx="165" ry="82" />
+        <ellipse cx="1180" cy="240" rx="110" ry="52" />
+        <ellipse cx="240" cy="640" rx="200" ry="95" />
+        <ellipse cx="240" cy="640" rx="140" ry="66" />
+      </g>
+    </svg>
+    <div class="cyber-grid-floor"></div>
+    <!-- Twinkling Silver 4-Point Stars -->
+    <div class="star-field">
+      <svg class="silver-star" style="top:11%;left:9%;width:22px;--dur:3.6s;--delay:0.1s" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z"/></svg>
+      <svg class="silver-star" style="top:18%;left:84%;width:28px;--dur:4.4s;--delay:0.8s" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z"/></svg>
+      <svg class="silver-star" style="top:34%;left:18%;width:16px;--dur:3.1s;--delay:1.4s" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z"/></svg>
+      <svg class="silver-star" style="top:46%;left:91%;width:20px;--dur:5.0s;--delay:0.4s" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z"/></svg>
+      <svg class="silver-star" style="top:64%;left:7%;width:26px;--dur:4.2s;--delay:1.1s" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z"/></svg>
+      <svg class="silver-star" style="top:78%;left:79%;width:18px;--dur:3.5s;--delay:0.6s" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z"/></svg>
+      <svg class="silver-star" style="top:86%;left:32%;width:22px;--dur:4.8s;--delay:1.7s" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z"/></svg>
+    </div>
+  </div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- ==================== 1. OPENING DUAL-LAYER SYSTEM BOOT MODAL ==================== -->
+  <div id="boot-overlay" class="boot-overlay" role="dialog" aria-modal="true" aria-labelledby="boot-main-title">
+    <div class="boot-stack">
+      <!-- Rear Boot Window -->
+      <div class="os-window boot-back-window">
+        <div class="os-titlebar">
+          <div class="os-titlebar-left">
+            <span class="os-title-dot"></span>
+            <span class="os-title-text">SYSTEM_BOOT // TAIWOW_OS_2000.EXE</span>
+          </div>
+          <div class="os-controls">
+            <button type="button" class="os-btn" aria-label="Minimize">-</button>
+            <button type="button" class="os-btn" aria-label="Maximize">□</button>
+            <button type="button" class="os-btn" aria-label="Close" onclick="closeBootModal()">X</button>
+          </div>
+        </div>
+        <div class="os-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:0.78rem;color:#FFFFFF;">
+            <span>LOADING TAIWANESE STREET FOOD UNIVERSE...</span>
+            <span id="boot-percent" style="color:var(--neon-pink);font-weight:900;">0%</span>
+          </div>
+          <div class="boot-progress-wrap">
+            <div id="boot-progress-bar" class="boot-progress-bar"></div>
+          </div>
+          <div class="boot-log">
+            <span id="log-1" class="boot-log-item">[OK] BLOOD_CAKE_COASTER</span>
+            <span id="log-2" class="boot-log-item">[OK] BOBA_FREEFALL</span>
+            <span id="log-3" class="boot-log-item">[OK] BAO_CAROUSEL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Front Gateway Alert Window -->
+      <div class="os-window boot-front-window">
+        <div class="os-titlebar">
+          <div class="os-titlebar-left">
+            <span class="os-title-dot"></span>
+            <span class="os-title-text">ALERT // FUTURE FLAVOR GATEWAY</span>
+          </div>
+          <div class="os-controls">
+            <button type="button" class="os-btn" aria-label="Minimize">-</button>
+            <button type="button" class="os-btn" aria-label="Maximize">□</button>
+            <button type="button" class="os-btn" aria-label="Close" onclick="closeBootModal()">X</button>
+          </div>
+        </div>
+        <div class="os-body">
+          <div class="boot-badge">
+            <span class="boot-badge-dot"></span>
+            <span>SYSTEM READY // TAIWOW?! ONLINE</span>
+          </div>
+          <h2 id="boot-main-title" class="boot-question">準備好進入台灣美食遊樂宇宙了嗎？</h2>
+          <p class="boot-question-en">(ARE YOU READY TO RIDE INTO TAIWAN'S STREET FOOD UNIVERSE?)</p>
+          <div class="boot-actions">
+            <button type="button" id="btn-enter-park" class="cyber-btn cyber-btn-pink">
+              <span>✦ 啟動遊樂園（ENTER THE PARK）</span>
+            </button>
+            <button type="button" id="btn-explore-food" class="cyber-btn cyber-btn-dark">
+              <span>先逛逛美食（EXPLORE FOOD）</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. STICKY CYBER NAVBAR ==================== -->
+  <nav class="cyber-nav" aria-label="主要導覽列">
+    <div class="container cyber-nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="TAIWOW?! 首頁">
+        <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="navStarChrome" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="50%" stop-color="#C7E6FF"/>
+              <stop offset="100%" stop-color="#E506FF"/>
+            </linearGradient>
+          </defs>
+          <circle cx="20" cy="20" r="18" fill="none" stroke="url(#navStarChrome)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path d="M20 3L23.6 16.4L37 20L23.6 23.6L20 37L16.4 23.6L3 20L16.4 16.4Z" fill="url(#navStarChrome)"/>
+        </svg>
+        <span class="nav-logo-word chrome-text">TAIWOW?!</span>
+      </a>
+
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#brand-intro">品牌介紹</a></li>
+        <li><a href="#highlights">品牌特色</a></li>
+        <li><a href="#park-map">未來樂園地圖</a></li>
+        <li><a href="#audience">目標客群</a></li>
+        <li><a href="#vip-pass">VIP 通行證</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="#vip-pass" class="cyber-btn cyber-btn-pink nav-cta">領取 VIP 通行證</a>
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="切換選單">MENU ▾</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== 3. HERO & BRAND SLOGAN.EXE ==================== -->
+  <header id="hero" class="hero-section">
+    <div class="container">
+      <!-- Top Cyber Telemetry HUD -->
+      <div class="hero-hud-bar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="eq-bars" aria-hidden="true">
+            <span style="--t:0.55s"></span>
+            <span style="--t:0.82s"></span>
+            <span style="--t:0.44s"></span>
+            <span style="--t:0.95s"></span>
+            <span style="--t:0.63s"></span>
+          </div>
+          <span>AUDIO_SYNTH // TAIWAN_NIGHT_MARKET_WAVE.2000</span>
+        </div>
+        <span>SECTOR: 25.0330°N 121.5654°E // Y2K FLAVOR ORBIT</span>
+      </div>
+
+      <div class="hero-stage">
+        <!-- Left Tech Decor: 3D Magenta Wireframe Sphere -->
+        <svg class="hero-decor-left" viewBox="0 0 220 220" aria-hidden="true">
+          <g fill="none" stroke="#E506FF" stroke-width="1.2" opacity="0.85">
+            <circle cx="110" cy="110" r="88"/>
+            <ellipse cx="110" cy="110" rx="88" ry="30"/>
+            <ellipse cx="110" cy="110" rx="88" ry="60"/>
+            <ellipse cx="110" cy="110" rx="30" ry="88"/>
+            <ellipse cx="110" cy="110" rx="60" ry="88"/>
+            <line x1="22" y1="110" x2="198" y2="110"/>
+            <line x1="110" y1="22" x2="110" y2="198"/>
+          </g>
+          <circle cx="110" cy="110" r="98" fill="none" stroke="#C7E6FF" stroke-width="1" stroke-dasharray="6 8" class="spin-slow"/>
+        </svg>
+
+        <!-- Right Tech Decor: Topographic Taiwan Island Wireframe -->
+        <svg class="hero-decor-right" viewBox="0 0 220 260" aria-hidden="true">
+          <g fill="none" stroke="#C7E6FF" stroke-width="1.3">
+            <circle cx="110" cy="130" r="94" stroke="#E506FF" stroke-dasharray="4 6" opacity="0.5"/>
+            <!-- Stylized Taiwan Topographic Wireframe -->
+            <path d="M126 32 L145 48 L152 72 L144 106 L136 142 L124 180 L108 214 L96 226 L88 205 L82 170 L78 134 L86 98 L98 62 L114 40 Z" stroke="#C7E6FF" fill="rgba(229,6,255,0.08)"/>
+            <path d="M123 50 L137 64 L139 92 L131 130 L118 168 L104 196 L96 172 L92 134 L98 96 L110 64 Z" stroke="#E506FF"/>
+            <path d="M118 72 L127 88 L124 124 L112 160 L103 142 L103 102 Z" stroke="#FFFFFF" opacity="0.8"/>
+            <line x1="70" y1="130" x2="160" y2="130" stroke="#E506FF" stroke-dasharray="2 4"/>
+            <line x1="115" y1="25" x2="115" y2="235" stroke="#E506FF" stroke-dasharray="2 4"/>
+          </g>
+          <circle cx="126" cy="56" r="4" fill="#E506FF"/>
+          <circle cx="105" cy="132" r="4" fill="#C7E6FF"/>
+          <circle cx="102" cy="196" r="4" fill="#E506FF"/>
+        </svg>
+
+        <!-- Central Liquid Chrome Logo -->
+        <div class="hero-emblem-wrap">
+          <div class="hero-eyebrow">
+            <span>✦</span>
+            <span>TAIWANESE STREET FOOD × Y2K FUTURISM AMUSEMENT PARK</span>
+            <span>✦</span>
+          </div>
+
+          <svg class="hero-logo-svg" viewBox="0 0 760 190" role="img" aria-label="TAIWOW?! Liquid Chrome Emblem">
+            <defs>
+              <linearGradient id="heroChromeFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="28%" stop-color="#D7E7F7"/>
+                <stop offset="48%" stop-color="#6B7489"/>
+                <stop offset="56%" stop-color="#FFFFFF"/>
+                <stop offset="78%" stop-color="#C7E6FF"/>
+                <stop offset="100%" stop-color="#485064"/>
+              </linearGradient>
+              <linearGradient id="heroPinkStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E506FF"/>
+                <stop offset="50%" stop-color="#C7E6FF"/>
+                <stop offset="100%" stop-color="#E506FF"/>
+              </linearGradient>
+            </defs>
+            <!-- Orbiting Y2K Swoosh Rings -->
+            <ellipse cx="380" cy="98" rx="345" ry="52" fill="none" stroke="url(#heroPinkStroke)" stroke-width="2.5" transform="rotate(-5 380 98)" opacity="0.85"/>
+            <ellipse cx="380" cy="98" rx="318" ry="38" fill="none" stroke="#C7E6FF" stroke-width="1" stroke-dasharray="8 6" transform="rotate(4 380 98)" opacity="0.7"/>
+            <!-- 3D Shadow Layer -->
+            <text x="385" y="132" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-style="italic" font-weight="900" font-size="112" letter-spacing="4" fill="#E506FF" opacity="0.78">TAIWOW?!</text>
+            <!-- Main Liquid Chrome Typography -->
+            <text x="379" y="126" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-style="italic" font-weight="900" font-size="112" letter-spacing="4" fill="url(#heroChromeFill)" stroke="#FFFFFF" stroke-width="2.2">TAIWOW?!</text>
+            <!-- 4-Point Sparkle Accents -->
+            <path d="M74 54L79 69L94 74L79 79L74 94L69 79L54 74L69 69Z" fill="#FFFFFF"/>
+            <path d="M686 92L692 108L708 114L692 120L686 136L680 120L664 114L680 108Z" fill="#C7E6FF"/>
+          </svg>
+        </div>
+
+        <!-- BRAND SLOGAN.EXE Window -->
+        <div class="os-window slogan-window" data-window-id="slogan">
+          <div class="os-titlebar">
+            <div class="os-titlebar-left">
+              <span class="os-title-dot"></span>
+              <span class="os-title-text">BRAND SLOGAN.EXE // MISSION_CONTROL</span>
+            </div>
+            <div class="os-controls">
+              <button type="button" class="os-btn" data-action="min" title="縮小視窗">-</button>
+              <button type="button" class="os-btn" data-action="max" title="聚焦視窗">□</button>
+              <button type="button" class="os-btn" data-action="close" title="關閉視窗">X</button>
+            </div>
+          </div>
+          <div class="os-body">
+            <div class="slogan-grid">
+              <div>
+                <h1 class="slogan-zh chrome-text">未來，就嚐台灣味！</h1>
+                <div class="slogan-en-main">FUTURE TASTES TAIWAN!</div>
+                <div class="slogan-en-sub">Taste Taiwan, Play the Future.</div>
+              </div>
+              <!-- Radar Arc Wireframe -->
+              <svg class="slogan-radar" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(199,230,255,0.4)" stroke-width="1"/>
+                <circle cx="60" cy="60" r="36" fill="none" stroke="rgba(229,6,255,0.55)" stroke-width="1" stroke-dasharray="4 3"/>
+                <circle cx="60" cy="60" r="18" fill="none" stroke="rgba(199,230,255,0.65)" stroke-width="1"/>
+                <line x1="8" y1="60" x2="112" y2="60" stroke="rgba(199,230,255,0.25)" stroke-width="1"/>
+                <line x1="60" y1="8" x2="60" y2="112" stroke="rgba(199,230,255,0.25)" stroke-width="1"/>
+                <g class="spin-slow">
+                  <path d="M60 60 L60 8 A52 52 0 0 1 106 35 Z" fill="rgba(229,6,255,0.28)"/>
+                  <line x1="60" y1="60" x2="60" y2="8" stroke="#E506FF" stroke-width="2"/>
+                </g>
+                <circle cx="60" cy="60" r="4" fill="#FFFFFF"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="window-restore-chip" data-restore-id="slogan">
+          <span>[ ! ] BRAND SLOGAN.EXE 已最小化至任務列</span>
+          <span>[ CLICK TO RESTORE ]</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dynamic 5-Keyword Marquee -->
+    <div class="cyber-marquee" aria-label="品牌關鍵字跑馬燈">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-tag">#台灣文化</span><span class="marquee-sep">//</span>
+          <span class="marquee-tag">#美食創意</span><span class="marquee-sep">//</span>
+          <span class="marquee-tag">#Y2K未來潮流</span><span class="marquee-sep">//</span>
+          <span class="marquee-tag">#遊樂體驗</span><span class="marquee-sep">//</span>
+          <span class="marquee-tag">#潮流玩味</span><span class="marquee-sep">//</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-tag">#台灣文化</span><span class="marquee-sep">//</span>
+          <span class="marquee-tag">#美食創意</span><span class="marquee-sep">//</span>
+          <span class="marquee-tag">#Y2K未來潮流</span><span class="marquee-sep">//</span>
+          <span class="marquee-tag">#遊樂體驗</span><span class="marquee-sep">//</span>
+          <span class="marquee-tag">#潮流玩味</span><span class="marquee-sep">//</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 4. BRAND INTRO & HIGHLIGHTS ==================== -->
+  <section id="brand-intro">
+    <div class="container">
+      <div class="section-heading-wrap">
+        <div class="chrome-capsule">
+          <div class="chrome-capsule-inner">
+            <span>品牌介紹</span>
+            <span class="slash">/</span>
+            <span class="en-sub">BRAND MANIFESTO</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manifesto Window -->
+      <div class="os-window manifesto-window" data-window-id="manifesto">
+        <div class="os-titlebar">
+          <div class="os-titlebar-left">
+            <span class="os-title-dot"></span>
+            <span class="os-title-text">CORE_MANIFESTO.TXT // TAIWOW_UNIVERSE</span>
+          </div>
+          <div class="os-controls">
+            <button type="button" class="os-btn" data-action="min">-</button>
+            <button type="button" class="os-btn" data-action="max">□</button>
+            <button type="button" class="os-btn" data-action="close">X</button>
+          </div>
+        </div>
+        <div class="os-body">
+          <div class="manifesto-content">
+            <svg width="86" height="86" viewBox="0 0 90 90" aria-hidden="true">
+              <polygon points="45,4 82,25 82,65 45,86 8,65 8,25" fill="rgba(229,6,255,0.12)" stroke="#C7E6FF" stroke-width="1.6"/>
+              <polygon points="45,14 73,30 73,60 45,76 17,60 17,30" fill="none" stroke="#E506FF" stroke-width="1.3"/>
+              <path d="M45 26L49 41L64 45L49 49L45 64L41 49L26 45L41 41Z" fill="#FFFFFF"/>
+            </svg>
+            <div>
+              <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ice-blue);margin-bottom:6px;letter-spacing:0.12em;">// BRAND DECLARATION</div>
+              <p class="manifesto-quote">「如果台灣小吃是一場遊戲，那<span>每一道味道</span>都可以是一個<span>新世界</span>。」</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="window-restore-chip manifesto-window" data-restore-id="manifesto">
+        <span>[ ! ] CORE_MANIFESTO.TXT 已收合</span>
+        <span>[ CLICK TO RESTORE ]</span>
+      </button>
+
+      <!-- Highlights Heading -->
+      <div id="highlights" class="section-heading-wrap" style="padding-top:20px;">
+        <div class="chrome-capsule">
+          <div class="chrome-capsule-inner">
+            <span>品牌特色</span>
+            <span class="slash">/</span>
+            <span class="en-sub">BRAND HIGHLIGHTS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Side-by-Side Y2K OS Cards -->
+      <div class="highlights-grid">
+        <!-- Window 01 -->
+        <div class="highlight-card-wrap">
+          <div class="os-window highlight-card" data-window-id="hl-01">
+            <div class="os-titlebar">
+              <div class="os-titlebar-left">
+                <span class="os-title-dot"></span>
+                <span class="os-title-text">MODULE_01 // TAIWAN_RIDES.SYS</span>
+              </div>
+              <div class="os-controls">
+                <button type="button" class="os-btn" data-action="min">-</button>
+                <button type="button" class="os-btn" data-action="max">□</button>
+                <button type="button" class="os-btn" data-action="close">X</button>
+              </div>
+            </div>
+            <div class="os-body">
+              <div class="highlight-header">
+                <div>
+                  <div class="highlight-num">FEATURE 01</div>
+                  <h3 class="highlight-title">台味遊樂設施</h3>
+                </div>
+                <svg class="highlight-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M8 46 Q22 14 36 36 T58 20" stroke="#E506FF" stroke-width="2.2"/>
+                  <circle cx="32" cy="32" r="22" stroke="#C7E6FF" stroke-width="1.2" stroke-dasharray="4 3"/>
+                  <rect x="20" y="25" width="12" height="7" rx="2" fill="#FFFFFF"/>
+                  <circle cx="48" cy="22" r="4" fill="#E506FF"/>
+                </svg>
+              </div>
+              <ul class="highlight-list">
+                <li>豬血糕雲霄飛車</li>
+                <li>地瓜球摩天輪</li>
+                <li>珍珠奶茶自由落體</li>
+                <li>台味旋轉木馬</li>
+              </ul>
+            </div>
+          </div>
+          <button type="button" class="window-restore-chip" data-restore-id="hl-01">
+            <span>[ ! ] MODULE_01 已關閉</span><span>[ RESTORE ]</span>
+          </button>
+        </div>
+
+        <!-- Window 02 -->
+        <div class="highlight-card-wrap">
+          <div class="os-window highlight-card" data-window-id="hl-02">
+            <div class="os-titlebar">
+              <div class="os-titlebar-left">
+                <span class="os-title-dot"></span>
+                <span class="os-title-text">MODULE_02 // CHARACTER_OS.EXE</span>
+              </div>
+              <div class="os-controls">
+                <button type="button" class="os-btn" data-action="min">-</button>
+                <button type="button" class="os-btn" data-action="max">□</button>
+                <button type="button" class="os-btn" data-action="close">X</button>
+              </div>
+            </div>
+            <div class="os-body">
+              <div class="highlight-header">
+                <div>
+                  <div class="highlight-num">FEATURE 02</div>
+                  <h3 class="highlight-title">台味角色宇宙</h3>
+                </div>
+                <svg class="highlight-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <ellipse cx="32" cy="36" rx="18" ry="15" stroke="#C7E6FF" stroke-width="2"/>
+                  <path d="M24 22 Q32 14 40 22" stroke="#E506FF" stroke-width="2"/>
+                  <circle cx="26" cy="35" r="2.5" fill="#FFFFFF"/>
+                  <circle cx="38" cy="35" r="2.5" fill="#FFFFFF"/>
+                  <path d="M28 42 Q32 45 36 42" stroke="#E506FF" stroke-width="2"/>
+                  <path d="M12 16L15 20L19 21L15 22L12 26L9 22L5 21L9 20Z" fill="#C7E6FF"/>
+                </svg>
+              </div>
+              <ul class="highlight-list">
+                <li>台灣小吃擬人化</li>
+                <li>專屬角色故事</li>
+                <li>角色主題導覽</li>
+                <li>限定角色周邊</li>
+              </ul>
+            </div>
+          </div>
+          <button type="button" class="window-restore-chip" data-restore-id="hl-02">
+            <span>[ ! ] MODULE_02 已關閉</span><span>[ RESTORE ]</span>
+          </button>
+        </div>
+
+        <!-- Window 03 -->
+        <div class="highlight-card-wrap">
+          <div class="os-window highlight-card" data-window-id="hl-03">
+            <div class="os-titlebar">
+              <div class="os-titlebar-left">
+                <span class="os-title-dot"></span>
+                <span class="os-title-text">MODULE_03 // FUTURE_WORLD.DAT</span>
+              </div>
+              <div class="os-controls">
+                <button type="button" class="os-btn" data-action="min">-</button>
+                <button type="button" class="os-btn" data-action="max">□</button>
+                <button type="button" class="os-btn" data-action="close">X</button>
+              </div>
+            </div>
+            <div class="os-body">
+              <div class="highlight-header">
+                <div>
+                  <div class="highlight-num">FEATURE 03</div>
+                  <h3 class="highlight-title">未來樂園體驗</h3>
+                </div>
+                <svg class="highlight-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <polygon points="32,8 54,20 54,44 32,56 10,44 10,20" stroke="#E506FF" stroke-width="2"/>
+                  <polygon points="32,16 46,24 46,40 32,48 18,40 18,24" stroke="#C7E6FF" stroke-width="1.4"/>
+                  <circle cx="32" cy="32" r="5" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <ul class="highlight-list">
+                <li>Y2K 未來場景</li>
+                <li>金屬與霓虹視覺</li>
+                <li>台味美食探索</li>
+                <li>沉浸式拍照空間</li>
+              </ul>
+            </div>
+          </div>
+          <button type="button" class="window-restore-chip" data-restore-id="hl-03">
+            <span>[ ! ] MODULE_03 已關閉</span><span>[ RESTORE ]</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. INTERACTIVE FUTURE PARK MAP ==================== -->
+  <section id="park-map">
+    <div class="container">
+      <div class="section-heading-wrap">
+        <div class="chrome-capsule">
+          <div class="chrome-capsule-inner">
+            <span>未來樂園探索地圖</span>
+            <span class="slash">/</span>
+            <span class="en-sub">FUTURE PARK MAP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="park-map-grid">
+        <!-- Left 7 Attractions List -->
+        <div id="ride-list" class="ride-list-panel" role="tablist" aria-label="園區七大設施列表">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Center Interactive Cyber Map -->
+        <div>
+          <div class="os-window park-canvas-window" data-window-id="park-canvas">
+            <div class="os-titlebar">
+              <div class="os-titlebar-left">
+                <span class="os-title-dot"></span>
+                <span class="os-title-text">SECTOR_RADAR.MAP // 7 NODES ONLINE</span>
+              </div>
+              <div class="os-controls">
+                <button type="button" class="os-btn" data-action="min">-</button>
+                <button type="button" class="os-btn" data-action="max">□</button>
+                <button type="button" class="os-btn" data-action="close">X</button>
+              </div>
+            </div>
+            <div class="os-body">
+              <svg id="park-svg-map" class="park-svg-map" viewBox="0 0 520 420" aria-label="未來樂園互動地圖">
+                <defs>
+                  <radialGradient id="mapGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#E506FF" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#130F21" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <!-- Radar Background & Orbit Rings -->
+                <circle cx="260" cy="210" r="190" fill="url(#mapGlow)"/>
+                <circle cx="260" cy="210" r="175" fill="none" stroke="rgba(199,230,255,0.22)" stroke-width="1" stroke-dasharray="6 6"/>
+                <circle cx="260" cy="210" r="120" fill="none" stroke="rgba(229,6,255,0.35)" stroke-width="1"/>
+                <circle cx="260" cy="210" r="65" fill="none" stroke="rgba(199,230,255,0.25)" stroke-width="1"/>
+                <line x1="40" y1="210" x2="480" y2="210" stroke="rgba(199,230,255,0.14)" stroke-width="1"/>
+                <line x1="260" y1="20" x2="260" y2="400" stroke="rgba(199,230,255,0.14)" stroke-width="1"/>
+
+                <!-- Taiwan Terrain Wireframe Backdrop -->
+                <path d="M286 78 L315 104 L322 146 L308 205 L292 260 L264 318 L242 344 L224 310 L214 248 L220 185 L238 124 L262 88 Z"
+                      fill="rgba(229,6,255,0.08)" stroke="rgba(199,230,255,0.38)" stroke-width="1.5"/>
+
+                <!-- Transit Orbital Connections Between 7 Nodes -->
+                <polyline points="260,342 135,282 118,162 215,82 340,94 405,196 362,302 260,342"
+                          fill="none" stroke="#E506FF" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.72"/>
+                <line x1="260" y1="210" x2="260" y2="342" stroke="rgba(199,230,255,0.3)" stroke-width="1"/>
+                <line x1="260" y1="210" x2="135" y2="282" stroke="rgba(199,230,255,0.3)" stroke-width="1"/>
+                <line x1="260" y1="210" x2="118" y2="162" stroke="rgba(199,230,255,0.3)" stroke-width="1"/>
+                <line x1="260" y1="210" x2="215" y2="82" stroke="rgba(199,230,255,0.3)" stroke-width="1"/>
+                <line x1="260" y1="210" x2="340" y2="94" stroke="rgba(199,230,255,0.3)" stroke-width="1"/>
+                <line x1="260" y1="210" x2="405" y2="196" stroke="rgba(199,230,255,0.3)" stroke-width="1"/>
+                <line x1="260" y1="210" x2="362" y2="302" stroke="rgba(199,230,255,0.3)" stroke-width="1"/>
+
+                <!-- Center Hub -->
+                <circle cx="260" cy="210" r="14" fill="#130F21" stroke="#C7E6FF" stroke-width="1.5"/>
+                <text x="260" y="214" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="9" font-weight="bold">HUB</text>
+
+                <!-- 7 Clickable Nodes (rendered/synced via JS) -->
+                <g id="map-nodes-layer"></g>
+              </svg>
+              <div class="map-legend">
+                <span>[ CLICK NODE OR LIST TO SCAN FACILITY ]</span>
+                <span style="color:var(--neon-pink);">● ACTIVE SECTOR</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="window-restore-chip" data-restore-id="park-canvas">
+            <span>[ ! ] SECTOR_RADAR.MAP 已關閉</span><span>[ RESTORE ]</span>
+          </button>
+        </div>
+
+        <!-- Right Dynamic Inspector Window -->
+        <div>
+          <div class="os-window ride-inspector-window" data-window-id="ride-inspector">
+            <div class="os-titlebar">
+              <div class="os-titlebar-left">
+                <span class="os-title-dot"></span>
+                <span id="inspector-titlebar" class="os-title-text">FACILITY_01.SYS // GATEWAY</span>
+              </div>
+              <div class="os-controls">
+                <button type="button" class="os-btn" data-action="min">-</button>
+                <button type="button" class="os-btn" data-action="max">□</button>
+                <button type="button" class="os-btn" data-action="close">X</button>
+              </div>
+            </div>
+            <div class="os-body">
+              <div class="inspector-wireframe-box">
+                <span id="inspector-sector-tag" class="inspector-badge-top">NODE 01 // ONLINE</span>
+                <div id="inspector-svg-slot"></div>
+              </div>
+
+              <div>
+                <h3 id="inspector-zh" class="inspector-title-zh">未來食空之門</h3>
+                <div id="inspector-en" class="inspector-title-en">FUTURE FLAVOR GATEWAY</div>
+                <p id="inspector-desc" class="inspector-desc"></p>
+              </div>
+
+              <div class="thrill-meter-box">
+                <div class="thrill-header">
+                  <span style="color:var(--ice-blue);">刺激指數 // THRILL INDEX</span>
+                  <span id="inspector-thrill-val" style="color:#FFFFFF;font-weight:900;">8 / 10</span>
+                </div>
+                <div id="thrill-segments" class="thrill-segments"></div>
+              </div>
+
+              <div id="inspector-tags" class="inspector-meta-tags"></div>
+            </div>
+          </div>
+          <button type="button" class="window-restore-chip" data-restore-id="ride-inspector">
+            <span>[ ! ] 設施檢視視窗已關閉</span><span>[ RESTORE ]</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. TARGET AUDIENCE TABS ==================== -->
+  <section id="audience">
+    <div class="container">
+      <div class="section-heading-wrap">
+        <div class="chrome-capsule">
+          <div class="chrome-capsule-inner">
+            <span>目標客群專屬攻略</span>
+            <span class="slash">/</span>
+            <span class="en-sub">TARGET AUDIENCE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="os-window audience-window" data-window-id="audience-win">
+        <div class="os-titlebar">
+          <div class="os-titlebar-left">
+            <span class="os-title-dot"></span>
+            <span class="os-title-text">VISITOR_GUIDE.EXE // STRATEGY_PROFILES</span>
+          </div>
+          <div class="os-controls">
+            <button type="button" class="os-btn" data-action="min">-</button>
+            <button type="button" class="os-btn" data-action="max">□</button>
+            <button type="button" class="os-btn" data-action="close">X</button>
+          </div>
+        </div>
+        <div class="os-body">
+          <div class="audience-tabs" role="tablist">
+            <button type="button" class="audience-tab-btn is-active" data-tab="primary" role="tab" aria-selected="true">
+              <span>PRIMARY // 18–30 歲</span>
+              主要客群｜年輕潮流族群
+            </button>
+            <button type="button" class="audience-tab-btn" data-tab="secondary" role="tab" aria-selected="false">
+              <span>SECONDARY // 25–30 歲</span>
+              次要客群｜美食與旅遊愛好者
+            </button>
+            <button type="button" class="audience-tab-btn" data-tab="potential" role="tab" aria-selected="false">
+              <span>POTENTIAL // 30–45 歲</span>
+              潛在客群｜親子與家庭族群
+            </button>
+          </div>
+
+          <!-- Panel 1: Primary -->
+          <div class="audience-panel is-active" data-panel="primary">
+            <div>
+              <span class="audience-tier">PRIMARY TARGET // 18–30 歲</span>
+              <h3 class="audience-title">年輕潮流族群：Y2K 視覺玩家與打卡先鋒</h3>
+              <p class="audience-desc">喜愛流行文化、Y2K 風格與創意設計、熱衷探索新鮮事物，追求高強度感官衝擊與社群話題度。</p>
+              <ul class="audience-traits">
+                <li>攻略重點：直衝高刺激霓虹設施與液態金屬拍照空間</li>
+                <li>必拍亮點：未來食空之門光影隧道、3D 全息霓虹裝置</li>
+                <li>推薦裝備：專屬「VIP 全區暢玩通行證」潮酷掛牌</li>
+              </ul>
+            </div>
+            <div class="audience-route-box">
+              <div class="audience-route-title">// RECOMMENDED RIDE SEQUENCE</div>
+              <button type="button" class="route-pill-btn" data-jump-ride="03">
+                <span>03 | 豬血極速飛車 (BLOOD CAKE RUSH)</span>
+                <span>GO ▸</span>
+              </button>
+              <button type="button" class="route-pill-btn" data-jump-ride="05">
+                <span>05 | 珍珠旋風 (BOBA SPIN)</span>
+                <span>GO ▸</span>
+              </button>
+              <button type="button" class="route-pill-btn" data-jump-ride="01">
+                <span>01 | 未來食空之門 (GATEWAY)</span>
+                <span>GO ▸</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel 2: Secondary -->
+          <div class="audience-panel" data-panel="secondary">
+            <div>
+              <span class="audience-tier">SECONDARY TARGET // 25–30 歲</span>
+              <h3 class="audience-title">美食與旅遊愛好者：夜市文化風味探險家</h3>
+              <p class="audience-desc">喜愛台灣特色小吃、夜市文化與特色旅遊體驗，想用全新視角收藏最具代表性的台灣美味記憶。</p>
+              <ul class="audience-traits">
+                <li>攻略重點：解鎖台味擬人角色故事與夜市主題味覺路線</li>
+                <li>必玩體驗：從鹹香到冰甜的跨次元台味美食探索動線</li>
+                <li>限定收藏：角色主題導覽手冊與台灣地形紀念周邊</li>
+              </ul>
+            </div>
+            <div class="audience-route-box">
+              <div class="audience-route-title">// FLAVOR EXPLORER ROUTE</div>
+              <button type="button" class="route-pill-btn" data-jump-ride="04">
+                <span>04 | 芒果冰力狂流 (MANGO ICE RUSH)</span>
+                <span>GO ▸</span>
+              </button>
+              <button type="button" class="route-pill-btn" data-jump-ride="06">
+                <span>06 | 台味搖擺船 (FLAVOR SWING)</span>
+                <span>GO ▸</span>
+              </button>
+              <button type="button" class="route-pill-btn" data-jump-ride="02">
+                <span>02 | 小籠旋轉星 (BAO-GO-ROUND)</span>
+                <span>GO ▸</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel 3: Potential -->
+          <div class="audience-panel" data-panel="potential">
+            <div>
+              <span class="audience-tier">POTENTIAL TARGET // 30–45 歲</span>
+              <h3 class="audience-title">親子與家庭族群：共創歡樂的宇宙同樂日</h3>
+              <p class="audience-desc">重視親子互動、喜愛角色、遊樂設施與趣味活動，在安全繽紛的未來樂園中共度歡樂時光。</p>
+              <ul class="audience-traits">
+                <li>攻略重點：優先體驗溫和趣味的旋轉與星際軌道設施</li>
+                <li>互動體驗：台味小吃擬人化角色見面會與趣味闖關</li>
+                <li>貼心亮點：全區動線清晰友善，適合全家合影留念</li>
+              </ul>
+            </div>
+            <div class="audience-route-box">
+              <div class="audience-route-title">// FAMILY FRIENDLY ORBIT</div>
+              <button type="button" class="route-pill-btn" data-jump-ride="02">
+                <span>02 | 小籠旋轉星 (BAO-GO-ROUND)</span>
+                <span>GO ▸</span>
+              </button>
+              <button type="button" class="route-pill-btn" data-jump-ride="07">
+                <span>07 | 地瓜星球 (SWEET POTATO ORBIT)</span>
+                <span>GO ▸</span>
+              </button>
+              <button type="button" class="route-pill-btn" data-jump-ride="01">
+                <span>01 | 未來食空之門 (GATEWAY)</span>
+                <span>GO ▸</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="window-restore-chip audience-window" data-restore-id="audience-win">
+        <span>[ ! ] VISITOR_GUIDE.EXE 已關閉</span><span>[ RESTORE ]</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 7. INTERACTIVE VIP PASS GENERATOR ==================== -->
+  <section id="vip-pass">
+    <div class="container">
+      <div class="section-heading-wrap">
+        <div class="chrome-capsule">
+          <div class="chrome-capsule-inner">
+            <span>VIP 全區暢玩通行證</span>
+            <span class="slash">/</span>
+            <span class="en-sub">VIP PASS GENERATOR</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="vip-grid">
+        <!-- Left Controls Window -->
+        <div>
+          <div class="os-window" data-window-id="vip-form-win">
+            <div class="os-titlebar">
+              <div class="os-titlebar-left">
+                <span class="os-title-dot"></span>
+                <span class="os-title-text">PASS_GENERATOR.EXE // CUSTOMIZE</span>
+              </div>
+              <div class="os-controls">
+                <button type="button" class="os-btn" data-action="min">-</button>
+                <button type="button" class="os-btn" data-action="max">□</button>
+                <button type="button" class="os-btn" data-action="close">X</button>
+              </div>
+            </div>
+            <div class="os-body">
+              <div class="form-group">
+                <label class="form-label" for="vip-name-input">
+                  <span>玩家代號（NAME）</span>
+                  <span style="color:var(--neon-pink);">MAX 16 CHARS</span>
+                </label>
+                <input id="vip-name-input" class="cyber-input" type="text" maxlength="16" value="CYBER_FOODIE_01" placeholder="輸入你的玩家代號..." />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="vip-ride-select">
+                  <span>最愛設施（FAVORITE RIDE）</span>
+                  <span style="color:var(--ice-blue);">ALL 7 SECTORS</span>
+                </label>
+                <select id="vip-ride-select" class="cyber-select">
+                  <option value="03 豬血極速飛車 (BLOOD CAKE RUSH)">03 豬血極速飛車 (BLOOD CAKE RUSH)</option>
+                  <option value="05 珍珠旋風 (BOBA SPIN)">05 珍珠旋風 (BOBA SPIN)</option>
+                  <option value="07 地瓜星球 (SWEET POTATO ORBIT)">07 地瓜星球 (SWEET POTATO ORBIT)</option>
+                  <option value="01 未來食空之門 (FUTURE FLAVOR GATEWAY)">01 未來食空之門 (FUTURE FLAVOR GATEWAY)</option>
+                  <option value="02 小籠旋轉星 (BAO-GO-ROUND)">02 小籠旋轉星 (BAO-GO-ROUND)</option>
+                  <option value="04 芒果冰力狂流 (MANGO ICE RUSH)">04 芒果冰力狂流 (MANGO ICE RUSH)</option>
+                  <option value="06 台味搖擺船 (FLAVOR SWING)">06 台味搖擺船 (FLAVOR SWING)</option>
+                </select>
+
+                <div class="quick-ride-chips" aria-label="熱門設施快選">
+                  <button type="button" class="quick-chip is-active" data-pick="03 豬血極速飛車 (BLOOD CAKE RUSH)">03 豬血極速飛車</button>
+                  <button type="button" class="quick-chip" data-pick="05 珍珠旋風 (BOBA SPIN)">05 珍珠旋風</button>
+                  <button type="button" class="quick-chip" data-pick="07 地瓜星球 (SWEET POTATO ORBIT)">07 地瓜星球</button>
+                </div>
+              </div>
+
+              <div class="pass-actions-row">
+                <button type="button" id="btn-download-pass" class="cyber-btn cyber-btn-chrome" style="flex:1;">
+                  <span>✦ 下載通行證（SVG）</span>
+                </button>
+                <button type="button" id="btn-random-id" class="cyber-btn cyber-btn-dark">
+                  <span>隨機代號</span>
+                </button>
+              </div>
+              <p style="margin-top:12px;font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">
+                * 提示：移動滑鼠至右側通行證，即可觸發 3D 全息傾斜反光效果。
+              </p>
+            </div>
+          </div>
+          <button type="button" class="window-restore-chip" data-restore-id="vip-form-win">
+            <span>[ ! ] PASS_GENERATOR.EXE 已關閉</span><span>[ RESTORE ]</span>
+          </button>
+        </div>
+
+        <!-- Right 3D Live Interactive VIP Pass -->
+        <div class="vip-stage">
+          <div id="vip-card-3d" class="vip-card-3d">
+            <div class="vip-card-inner">
+              <div id="vip-holo-sheen" class="vip-holo-sheen"></div>
+
+              <div class="vip-top-row">
+                <div>
+                  <div class="vip-brand chrome-text">TAIWOW?!</div>
+                  <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--ice-blue);letter-spacing:0.1em;">Y2K STREET FOOD PARK</div>
+                </div>
+                <div class="vip-tier-badge">VIP ALL-ACCESS PASS</div>
+              </div>
+
+              <div class="vip-mid-grid">
+                <div>
+                  <div class="vip-label-mini">PLAYER CALLSIGN // 玩家代號</div>
+                  <div id="vip-card-name" class="vip-player-name">CYBER_FOODIE_01</div>
+                  <div class="vip-label-mini" style="margin-bottom:4px;">PRIORITY ATTRACTION // 首選設施</div>
+                  <div id="vip-card-ride" class="vip-fav-ride">03 豬血極速飛車 (BLOOD CAKE RUSH)</div>
+                </div>
+
+                <div id="vip-card-emblem" class="vip-emblem-box" aria-hidden="true">
+                  <!-- Dynamic mini wireframe synced with favorite ride -->
+                </div>
+              </div>
+
+              <div class="vip-barcode-box">
+                <svg id="vip-barcode-svg" class="vip-barcode-svg" viewBox="0 0 260 36" preserveAspectRatio="none"></svg>
+                <span id="vip-serial-text" class="vip-serial">TW-2026-03A9</span>
+              </div>
+
+              <div class="vip-rules">
+                <span>入園須知：憑證享全區 7 大設施優先通道與 Y2K 主題導覽</span>
+                <span style="color:var(--ice-blue);font-family:var(--font-mono);">VALID: 2026.11.27–12.25</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. EXHIBITION FOOTER ==================== -->
+  <footer class="cyber-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="nav-logo-word chrome-text" style="font-size:1.75rem;margin-bottom:8px;">TAIWOW?!</div>
+          <p style="font-size:0.9rem;color:var(--text-muted);max-width:340px;">
+            未來，就嚐台灣味！台灣小吃與 Y2K 未來遊樂園的跨次元感官體驗宇宙。
+          </p>
+          <div style="margin-top:14px;display:flex;align-items:center;gap:12px;">
+            <div class="eq-bars" aria-hidden="true">
+              <span style="--t:0.5s"></span>
+              <span style="--t:0.78s"></span>
+              <span style="--t:0.42s"></span>
+              <span style="--t:0.9s"></span>
+              <span style="--t:0.6s"></span>
+            </div>
+            <button type="button" id="btn-reboot-os" class="quick-chip">⟳ 重啟 TAIWOW_OS 開場視窗</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-title">EXHIBITION PERIOD // 展期</div>
+          <div class="footer-val">2026.11.27 – 12.25</div>
+          <div style="margin-top:14px;" class="footer-title">PROJECT CODE</div>
+          <div class="footer-val" style="font-family:var(--font-mono);color:var(--ice-blue);">TAIWOW?! CIS DESIGN PROJECT</div>
+        </div>
+
+        <div>
+          <div class="footer-title">LOCATION // 展演地點</div>
+          <div class="footer-val">味覺太空站 No.2000｜台灣夜市次元基地</div>
+          <div style="margin-top:14px;font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);">
+            STATUS: ALL 7 RIDES OPERATIONAL // ZERO GRAVITY FLAVOR
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 TAIWOW?! CIS DESIGN PROJECT. ALL RIGHTS RESERVED.</span>
+        <span>SYSTEM: TAIWOW_OS_2000 // PURE SINGLE-FILE BUILD</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Easter Egg Toast -->
+  <div id="sys-toast" class="sys-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==================== 1. BOOT MODAL SEQUENCE ==================== */
+      const bootOverlay = document.getElementById('boot-overlay');
+      const bootBar = document.getElementById('boot-progress-bar');
+      const bootPct = document.getElementById('boot-percent');
+      const log1 = document.getElementById('log-1');
+      const log2 = document.getElementById('log-2');
+      const log3 = document.getElementById('log-3');
+      let bootTimer = null;
+
+      function runBootSequence() {
+        let progress = 0;
+        bootBar.style.width = '0%';
+        bootPct.textContent = '0%';
+        [log1, log2, log3].forEach(el => el.classList.remove('is-ok'));
+
+        if (bootTimer) clearInterval(bootTimer);
+        bootTimer = setInterval(() => {
+          progress += 4;
+          if (progress >= 100) progress = 100;
+          bootBar.style.width = progress + '%';
+          bootPct.textContent = progress + '%';
+
+          if (progress >= 28) log1.classList.add('is-ok');
+          if (progress >= 62) log2.classList.add('is-ok');
+          if (progress >= 92) log3.classList.add('is-ok');
+
+          if (progress === 100) {
+            clearInterval(bootTimer);
+          }
+        }, 36);
+      }
+
+      window.closeBootModal = function (scrollToMap) {
+        bootOverlay.classList.add('is-hidden');
+        document.body.classList.remove('modal-open');
+        if (scrollToMap) {
+          const mapEl = document.getElementById('park-map');
+          if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      };
+
+      document.getElementById('btn-enter-park').addEventListener('click', () => window.closeBootModal(false));
+      document.getElementById('btn-explore-food').addEventListener('click', () => window.closeBootModal(true));
+      document.getElementById('btn-reboot-os').addEventListener('click', () => {
+        bootOverlay.classList.remove('is-hidden');
+        document.body.classList.add('modal-open');
+        runBootSequence();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !bootOverlay.classList.contains('is-hidden')) {
+          window.closeBootModal(false);
+        }
+      });
+
+      runBootSequence();
+
+      /* ==================== 2. MOBILE MENU & SMOOTH NAV ==================== */
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const navLinks = document.getElementById('nav-links');
+      mobileBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('is-open');
+      });
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => navLinks.classList.remove('is-open'));
+      });
+
+      /* ==================== 3. Y2K WINDOW CONTROLS & EASTER EGG ==================== */
+      const toastEl = document.getElementById('sys-toast');
+      let toastTimeout = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-shown');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => toastEl.classList.remove('is-shown'), 3200);
+      }
+
+      document.querySelectorAll('.os-window[data-window-id]').forEach(win => {
+        const winId = win.getAttribute('data-window-id');
+        const restoreChip = document.querySelector(`.window-restore-chip[data-restore-id="${winId}"]`);
+
+        win.querySelectorAll('.os-btn[data-action]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const action = btn.getAttribute('data-action');
+            if (action === 'min') {
+              win.classList.toggle('is-minimized');
+              win.classList.remove('is-maximized');
+              showToast(win.classList.contains('is-minimized')
+                ? `[SYS] ${winId.toUpperCase()} 已縮小摺疊`
+                : `[SYS] ${winId.toUpperCase()} 已展開`);
+            } else if (action === 'max') {
+              win.classList.remove('is-minimized');
+              win.classList.toggle('is-maximized');
+              showToast(win.classList.contains('is-maximized')
+                ? `[SYS] 聚焦高亮模式：${winId.toUpperCase()}`
+                : `[SYS] 已還原標準視窗尺寸`);
+            } else if (action === 'close') {
+              win.classList.add('is-closed');
+              win.classList.remove('is-maximized');
+              if (restoreChip) restoreChip.classList.add('is-visible');
+              showToast(`[EASTER EGG] 視窗已隱藏！點擊虛線條列即可立即重置還原。`);
+            }
+          });
+        });
+
+        if (restoreChip) {
+          restoreChip.addEventListener('click', () => {
+            win.classList.remove('is-closed', 'is-minimized');
+            restoreChip.classList.remove('is-visible');
+            showToast(`[SYS] ${winId.toUpperCase()} 重置完成 // ONLINE`);
+          });
+        }
+      });
+
+      /* ==================== 4. PARK MAP DATA & INTERACTIVITY ==================== */
+      const RIDES = [
+        {
+          id: '01',
+          zh: '未來食空之門',
+          en: 'FUTURE FLAVOR GATEWAY',
+          thrill: 6,
+          x: 260,
+          y: 342,
+          desc: '穿越電光粉與液態銀構築的時空入口，開啟台灣夜市小吃宇宙的第一站。全息霓虹走廊伴隨香氣粒子，引領玩家正式進入味覺次元。',
+          tags: ['入口地標', '光影隧道', '全息迎賓'],
+          svg: `<svg viewBox="0 0 120 120" fill="none">
+            <polygon points="60,12 104,36 104,96 16,96 16,36" stroke="#C7E6FF" stroke-width="2"/>
+            <polygon points="60,24 92,42 92,90 28,90 28,42" stroke="#E506FF" stroke-width="2"/>
+            <polygon points="60,38 78,48 78,84 42,84 42,48" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path d="M60 48L63 58L73 61L63 64L60 74L57 64L47 61L57 58Z" fill="#E506FF"/>
+          </svg>`
+        },
+        {
+          id: '02',
+          zh: '小籠旋轉星',
+          en: 'BAO-GO-ROUND',
+          thrill: 4,
+          x: 135,
+          y: 282,
+          desc: '將十八摺小籠包化作懸浮太空艙！隨著蒸氣光環緩緩上下起伏與旋轉，親子與好友都能在柔和的星際旋律中感受台味療癒魅力。',
+          tags: ['親子首選', '蒸氣光環', '溫和旋轉'],
+          svg: `<svg viewBox="0 0 120 120" fill="none">
+            <ellipse cx="60" cy="86" rx="42" ry="12" stroke="#E506FF" stroke-width="2"/>
+            <path d="M26 70 Q26 30 60 28 Q94 30 94 70 Z" stroke="#C7E6FF" stroke-width="2.2" fill="rgba(229,6,255,0.1)"/>
+            <path d="M46 30 L60 44 L74 30 M52 28 L60 44 L68 28" stroke="#FFFFFF" stroke-width="1.6"/>
+            <circle cx="60" cy="24" r="5" fill="#E506FF"/>
+            <ellipse cx="60" cy="56" rx="48" ry="10" stroke="#C7E6FF" stroke-width="1" stroke-dasharray="4 4"/>
+          </svg>`
+        },
+        {
+          id: '03',
+          zh: '豬血極速飛車',
+          en: 'BLOOD CAKE RUSH',
+          thrill: 10,
+          x: 118,
+          y: 162,
+          desc: '全園最狂飆的 360° 雙螺旋雲霄飛車！搭乘電光紫豬血糕列車衝破花生粉星雲與香菜光束，體驗腎上腺素爆發的極速快感。',
+          tags: ['極限刺激', '360°螺旋', '人氣必搭'],
+          svg: `<svg viewBox="0 0 120 120" fill="none">
+            <path d="M12 88 C28 18, 56 18, 62 58 C68 96, 94 90, 108 24" stroke="#E506FF" stroke-width="2.6"/>
+            <path d="M12 96 C28 26, 56 26, 62 66 C68 104, 94 98, 108 32" stroke="#C7E6FF" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <rect x="44" y="42" width="22" height="12" rx="3" transform="rotate(24 44 42)" fill="#FFFFFF" stroke="#E506FF" stroke-width="1.5"/>
+            <circle cx="95" cy="36" r="5" fill="#E506FF"/>
+          </svg>`
+        },
+        {
+          id: '04',
+          zh: '芒果冰力狂流',
+          en: 'MANGO ICE RUSH',
+          thrill: 8,
+          x: 215,
+          y: 82,
+          desc: '沿著冰川全息藍打造的零重力冰晶水道俯衝而下！黃金芒果塊與煉乳光波在急流轉彎中飛濺，帶來透心涼的夏日未來衝浪體驗。',
+          tags: ['急流俯衝', '冰晶視覺', '消暑必玩'],
+          svg: `<svg viewBox="0 0 120 120" fill="none">
+            <path d="M18 92 L58 26 L98 92 Z" stroke="#C7E6FF" stroke-width="2" fill="rgba(199,230,255,0.08)"/>
+            <path d="M14 78 Q38 64 60 78 T106 78" stroke="#E506FF" stroke-width="2.4"/>
+            <path d="M22 90 Q44 76 64 90 T102 90" stroke="#FFFFFF" stroke-width="1.5"/>
+            <rect x="48" y="44" width="12" height="12" transform="rotate(18 48 44)" stroke="#FFFFFF" fill="rgba(229,6,255,0.4)"/>
+            <rect x="64" y="52" width="10" height="10" transform="rotate(-12 64 52)" stroke="#C7E6FF"/>
+          </svg>`
+        },
+        {
+          id: '05',
+          zh: '珍珠旋風',
+          en: 'BOBA SPIN',
+          thrill: 9,
+          x: 340,
+          y: 94,
+          desc: '結合自由落體與離心旋風的雙重震盪！玩家化身為 Q 彈黑糖珍珠，在巨型全息吸管塔中高速升降旋轉，感受爆漿般的失重快感。',
+          tags: ['失重升降', '高速旋轉', '吸管巨塔'],
+          svg: `<svg viewBox="0 0 120 120" fill="none">
+            <path d="M36 28 L42 98 L78 98 L84 28 Z" stroke="#C7E6FF" stroke-width="2"/>
+            <line x1="60" y1="12" x2="68" y2="88" stroke="#E506FF" stroke-width="4"/>
+            <circle cx="48" cy="84" r="6" fill="#E506FF"/>
+            <circle cx="62" cy="88" r="6" fill="#FFFFFF"/>
+            <circle cx="72" cy="80" r="6" fill="#C7E6FF"/>
+            <ellipse cx="60" cy="46" rx="36" ry="9" stroke="#E506FF" stroke-width="1.5" stroke-dasharray="5 3"/>
+          </svg>`
+        },
+        {
+          id: '06',
+          zh: '台味搖擺船',
+          en: 'FLAVOR SWING',
+          thrill: 7,
+          x: 405,
+          y: 196,
+          desc: '以傳統辦桌與夜市餐船為靈感的霓虹擺錘！隨著節拍強勁的電子音浪左右高空擺盪，俯瞰整個 TAIWOW?! 閃耀夜色。',
+          tags: ['高空擺盪', '音浪同步', '全景視野'],
+          svg: `<svg viewBox="0 0 120 120" fill="none">
+            <line x1="60" y1="16" x2="26" y2="94" stroke="#C7E6FF" stroke-width="1.5"/>
+            <line x1="60" y1="16" x2="94" y2="94" stroke="#C7E6FF" stroke-width="1.5"/>
+            <line x1="60" y1="16" x2="40" y2="74" stroke="#E506FF" stroke-width="2"/>
+            <line x1="60" y1="16" x2="80" y2="74" stroke="#E506FF" stroke-width="2"/>
+            <path d="M24 72 Q60 100 96 72 L86 88 Q60 104 34 88 Z" stroke="#FFFFFF" stroke-width="2" fill="rgba(229,6,255,0.22)"/>
+            <circle cx="60" cy="16" r="5" fill="#E506FF"/>
+          </svg>`
+        },
+        {
+          id: '07',
+          zh: '地瓜星球',
+          en: 'SWEET POTATO ORBIT',
+          thrill: 5,
+          x: 362,
+          y: 302,
+          desc: '閃耀金黃與電光紫雙色光芒的地瓜球摩天輪！每顆酥脆空心球艙都搭載 360 度觀景窗，帶你登上樂園最高軌域遠眺台灣星際天際線。',
+          tags: ['地標摩天輪', '星際觀景', '浪漫打卡'],
+          svg: `<svg viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="54" r="36" stroke="#E506FF" stroke-width="2.2"/>
+            <circle cx="60" cy="54" r="22" stroke="#C7E6FF" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="40" y1="104" x2="60" y2="54" stroke="#C7E6FF" stroke-width="2"/>
+            <line x1="80" y1="104" x2="60" y2="54" stroke="#C7E6FF" stroke-width="2"/>
+            <circle cx="60" cy="18" r="6" fill="#FFFFFF"/>
+            <circle cx="96" cy="54" r="6" fill="#E506FF"/>
+            <circle cx="24" cy="54" r="6" fill="#C7E6FF"/>
+            <circle cx="60" cy="90" r="6" fill="#E506FF"/>
+          </svg>`
+        }
+      ];
+
+      const rideListEl = document.getElementById('ride-list');
+      const mapNodesLayer = document.getElementById('map-nodes-layer');
+      const inspectorTitlebar = document.getElementById('inspector-titlebar');
+      const inspectorSectorTag = document.getElementById('inspector-sector-tag');
+      const inspectorSvgSlot = document.getElementById('inspector-svg-slot');
+      const inspectorZh = document.getElementById('inspector-zh');
+      const inspectorEn = document.getElementById('inspector-en');
+      const inspectorDesc = document.getElementById('inspector-desc');
+      const inspectorThrillVal = document.getElementById('inspector-thrill-val');
+      const thrillSegments = document.getElementById('thrill-segments');
+      const inspectorTags = document.getElementById('inspector-tags');
+
+      let activeRideId = '01';
+
+      function renderParkUI() {
+        // Build left list
+        rideListEl.innerHTML = RIDES.map(r => `
+          <button type="button" class="ride-nav-item ${r.id === activeRideId ? 'is-active' : ''}" data-ride-id="${r.id}" role="tab" aria-selected="${r.id === activeRideId}">
+            <div>
+              <span class="ride-nav-zh"><span class="ride-nav-code">${r.id}</span>${r.zh}</span>
+              <span class="ride-nav-en">${r.en}</span>
+            </div>
+            <span class="ride-nav-arrow">▸</span>
+          </button>
+        `).join('');
+
+        // Build SVG map nodes
+        mapNodesLayer.innerHTML = RIDES.map(r => `
+          <g class="map-node ${r.id === activeRideId ? 'is-active' : ''}" data-ride-id="${r.id}" tabindex="0" role="button" aria-label="${r.id} ${r.zh}">
+            <circle class="map-node-pulse" cx="${r.x}" cy="${r.y}" r="16"/>
+            <circle class="map-node-ring" cx="${r.x}" cy="${r.y}" r="16"/>
+            <circle class="map-node-core" cx="${r.x}" cy="${r.y}" r="5"/>
+            <text x="${r.x}" y="${r.y - 22}" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="bold">${r.id}</text>
+            <text x="${r.x}" y="${r.y + 30}" text-anchor="middle" fill="#C7E6FF" font-size="10.5" font-weight="bold">${r.zh}</text>
+          </g>
+        `).join('');
+
+        // Bind events
+        rideListEl.querySelectorAll('[data-ride-id]').forEach(btn => {
+          btn.addEventListener('click', () => selectRide(btn.getAttribute('data-ride-id')));
+        });
+        mapNodesLayer.querySelectorAll('[data-ride-id]').forEach(node => {
+          node.addEventListener('click', () => selectRide(node.getAttribute('data-ride-id')));
+          node.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectRide(node.getAttribute('data-ride-id'));
+            }
+          });
+        });
+
+        updateInspector();
+      }
+
+      function updateInspector() {
+        const ride = RIDES.find(r => r.id === activeRideId) || RIDES[0];
+        inspectorTitlebar.textContent = `FACILITY_${ride.id}.SYS // ${ride.en}`;
+        inspectorSectorTag.textContent = `NODE ${ride.id} // ONLINE`;
+        inspectorSvgSlot.innerHTML = ride.svg;
+        inspectorZh.textContent = `${ride.id}｜${ride.zh}`;
+        inspectorEn.textContent = ride.en;
+        inspectorDesc.textContent = ride.desc;
+        inspectorThrillVal.textContent = `${ride.thrill} / 10`;
+
+        thrillSegments.innerHTML = Array.from({ length: 10 }, (_, idx) =>
+          `<span class="thrill-seg ${idx < ride.thrill ? 'is-lit' : ''}"></span>`
+        ).join('');
+
+        inspectorTags.innerHTML = ride.tags.map(t => `<span class="meta-tag">#${t}</span>`).join('');
+      }
+
+      function selectRide(id) {
+        activeRideId = id;
+        rideListEl.querySelectorAll('.ride-nav-item').forEach(el => {
+          const match = el.getAttribute('data-ride-id') === id;
+          el.classList.toggle('is-active', match);
+          el.setAttribute('aria-selected', match);
+        });
+        mapNodesLayer.querySelectorAll('.map-node').forEach(el => {
+          el.classList.toggle('is-active', el.getAttribute('data-ride-id') === id);
+        });
+        updateInspector();
+      }
+
+      renderParkUI();
+
+      /* ==================== 5. TARGET AUDIENCE TABS ==================== */
+      const tabBtns = document.querySelectorAll('.audience-tab-btn');
+      const tabPanels = document.querySelectorAll('.audience-panel');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          tabBtns.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active);
+          });
+          tabPanels.forEach(p => {
+            p.classList.toggle('is-active', p.getAttribute('data-panel') === target);
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-jump-ride]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rideId = btn.getAttribute('data-jump-ride');
+          selectRide(rideId);
+          document.getElementById('park-map').scrollIntoView({ behavior: 'smooth' });
+          showToast(`[MAP] 已導航至設施 ${rideId}`);
+        });
+      });
+
+      /* ==================== 6. INTERACTIVE VIP PASS GENERATOR & 3D TILT ==================== */
+      const nameInput = document.getElementById('vip-name-input');
+      const rideSelect = document.getElementById('vip-ride-select');
+      const quickChips = document.querySelectorAll('.quick-chip[data-pick]');
+      const cardNameEl = document.getElementById('vip-card-name');
+      const cardRideEl = document.getElementById('vip-card-ride');
+      const cardEmblemEl = document.getElementById('vip-card-emblem');
+      const barcodeSvg = document.getElementById('vip-barcode-svg');
+      const serialText = document.getElementById('vip-serial-text');
+      const vipCard3D = document.getElementById('vip-card-3d');
+      const vipHoloSheen = document.getElementById('vip-holo-sheen');
+
+      function hashCode(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0);
+      }
+
+      function renderBarcode(seedStr) {
+        const seed = hashCode(seedStr);
+        let x = 4;
+        let rects = '';
+        for (let i = 0; i < 42; i++) {
+          const bit = (seed >> (i % 24)) ^ (i * 7);
+          const w = (Math.abs(bit) % 3) + 1.5;
+          const gap = (Math.abs(bit >> 2) % 3) + 1.5;
+          if (x + w < 256) {
+            rects += `<rect x="${x}" y="3" width="${w}" height="30" fill="#130F21"/>`;
+          }
+          x += w + gap;
+        }
+        barcodeSvg.innerHTML = rects;
+        const hexCode = seed.toString(16).toUpperCase().slice(0, 4).padStart(4, '0');
+        const rideCode = rideSelect.value.slice(0, 2);
+        serialText.textContent = `TW-2026-${rideCode}${hexCode}`;
+      }
+
+      function updateVipPass() {
+        const rawName = nameInput.value.trim();
+        const displayName = rawName ? rawName.toUpperCase() : 'PLAYER_2000';
+        const selectedRide = rideSelect.value;
+        const rideCode = selectedRide.slice(0, 2);
+        const rideObj = RIDES.find(r => r.id === rideCode) || RIDES[2];
+
+        cardNameEl.textContent = displayName;
+        cardRideEl.textContent = selectedRide;
+        cardEmblemEl.innerHTML = rideObj.svg;
+
+        quickChips.forEach(c => {
+          c.classList.toggle('is-active', c.getAttribute('data-pick') === selectedRide);
+        });
+
+        renderBarcode(displayName + '|' + selectedRide);
+      }
+
+      nameInput.addEventListener('input', updateVipPass);
+      rideSelect.addEventListener('change', updateVipPass);
+      quickChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          rideSelect.value = chip.getAttribute('data-pick');
+          updateVipPass();
+        });
+      });
+
+      const randomNames = ['BOBA_PILOT', 'NIGHT_RAIDER', 'MANGO_NOVA', 'TAIWOW_2000', 'SWEET_ORBIT', 'CYBER_BAO'];
+      document.getElementById('btn-random-id').addEventListener('click', () => {
+        const pick = randomNames[Math.floor(Math.random() * randomNames.length)];
+        nameInput.value = pick;
+        updateVipPass();
+      });
+
+      // 3D Mouse Tilt + Holographic Foil Sheen
+      vipCard3D.addEventListener('mousemove', (e) => {
+        const rect = vipCard3D.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const rotateY = (px - 0.5) * 20;
+        const rotateX = (0.5 - py) * 18;
+        vipCard3D.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        vipHoloSheen.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+        vipHoloSheen.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+      });
+
+      vipCard3D.addEventListener('mouseleave', () => {
+        vipCard3D.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        vipHoloSheen.style.setProperty('--mx', '50%');
+        vipHoloSheen.style.setProperty('--my', '50%');
+      });
+
+      // Pure Client-side SVG Pass Download
+      document.getElementById('btn-download-pass').addEventListener('click', () => {
+        const name = cardNameEl.textContent;
+        const ride = cardRideEl.textContent;
+        const serial = serialText.textContent;
+        const safeName = name.replace(/[<>&"']/g, '');
+        const safeRide = ride.replace(/[<>&"']/g, '');
+        const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#130F21"/><stop offset="55%" stop-color="#251A42"/><stop offset="100%" stop-color="#130F21"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="45%" stop-color="#C7E6FF"/><stop offset="100%" stop-color="#E506FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="18" fill="url(#bg)" stroke="url(#chrome)" stroke-width="5"/>
+  <text x="34" y="56" font-family="Arial Black, sans-serif" font-style="italic" font-size="30" fill="#FFFFFF">TAIWOW?!</text>
+  <rect x="410" y="28" width="196" height="30" rx="4" fill="#E506FF"/>
+  <text x="508" y="48" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#FFFFFF">VIP ALL-ACCESS PASS</text>
+  <line x1="34" y1="76" x2="606" y2="76" stroke="#C7E6FF" stroke-opacity="0.4"/>
+  <text x="34" y="114" font-family="monospace" font-size="13" fill="#C7E6FF">PLAYER CALLSIGN // 玩家代號</text>
+  <text x="34" y="156" font-family="sans-serif" font-weight="bold" font-size="34" fill="#FFFFFF">${safeName}</text>
+  <text x="34" y="198" font-family="monospace" font-size="13" fill="#C7E6FF">PRIORITY ATTRACTION // 首選設施</text>
+  <rect x="34" y="212" width="572" height="40" fill="#1D1536" stroke="#E506FF"/>
+  <text x="48" y="238" font-family="sans-serif" font-weight="bold" font-size="18" fill="#FFFFFF">${safeRide}</text>
+  <text x="34" y="294" font-family="monospace" font-size="14" fill="#FFFFFF">SERIAL: ${serial}</text>
+  <text x="34" y="324" font-family="monospace" font-size="12" fill="#C7E6FF">2026.11.27 - 12.25 | 味覺太空站 No.2000｜台灣夜市次元基地</text>
+</svg>`;
+        const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `TAIWOW-VIP-${safeName}.svg`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`[VIP] 已生成並下載 ${safeName} 的專屬通行證 SVG！`);
+      });
+
+      updateVipPass();
+    })();
+  </script>
+</body>
+</html>
